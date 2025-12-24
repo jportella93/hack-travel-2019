@@ -48,7 +48,11 @@ function drawResults(searchResults){
     });
 
     if( airports != "" ) {
-    var requestURL = "http://localhost:8080/flights?dateFrom="+fromDate+"&dateTo="+toDate+"&origins="+airports;
+    var apiBase =
+      (window.MEET_ME_THERE && window.MEET_ME_THERE.API_BASE) ||
+      "http://localhost:3000";
+    apiBase = apiBase.replace(/\/$/, "");
+    var requestURL = apiBase + "/flights?dateFrom="+fromDate+"&dateTo="+toDate+"&origins="+airports;
 
     console.log(requestURL);
 
